@@ -37,6 +37,8 @@ fun saveTrades(trades: List<TradeRecord>, path: String) {
     }
 }
 
+
+
 fun loadTrades(path: String): List<TradeRecord> {
     return try {
         File(path).readLines()
@@ -57,4 +59,7 @@ fun main() {
     )
 
     saveTrades(trades, path)
+    File(path).appendText("CORRUPT_ID, DOGEUSDT, Hold, XX,YY\n")
 }
+
+
