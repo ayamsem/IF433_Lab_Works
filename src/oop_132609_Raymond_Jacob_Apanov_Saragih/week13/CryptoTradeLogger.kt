@@ -1,6 +1,7 @@
 package oop_132609_Raymond_Jacob_Apanov_Saragih.week13
 
 import java.io.File
+import java.io.FileNotFoundException
 
 data class TradeRecord(
     val id: Int,
@@ -36,3 +37,13 @@ fun saveTrades(trades: List<TradeRecord>, path: String) {
     }
 }
 
+fun loadTrades(path: String): List<TradeRecord> {
+    return try {
+        File(path).readLines()
+            .filter { it.isNotBlank() }
+            .mapNotNull { fromCsvTrade(it) }
+    } catch (e: FileNotFoundException) {
+        println("Error: File histori trade tidak ditemukan!")
+        emptyList()
+    }
+}
