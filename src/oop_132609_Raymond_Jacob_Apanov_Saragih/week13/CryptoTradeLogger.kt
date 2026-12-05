@@ -60,6 +60,13 @@ fun main() {
 
     saveTrades(trades, path)
     File(path).appendText("CORRUPT_ID, DOGEUSDT, Hold, XX,YY\n")
+
+    val loadedData = loadTrades(path)
+    println("\n=== LOADED VALID TRADES ===")
+    loadedData.forEach { println(it) }
+
+    val totalPnl = loadedData.sumOf { it.pnl }
+    println("Total PnL: $totalPnl")
 }
 
 
