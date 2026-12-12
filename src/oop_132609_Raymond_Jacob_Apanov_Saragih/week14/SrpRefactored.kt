@@ -11,3 +11,9 @@ class UserRepository {
         println("INSERT INTO users VALUES ('${user.name}', '${user.email}')")
     }
 }
+
+class EmailService {
+    fun sendWelcome(user: User) {
+        println("Welcome email sent to ${user.email}")
+    }
+}
