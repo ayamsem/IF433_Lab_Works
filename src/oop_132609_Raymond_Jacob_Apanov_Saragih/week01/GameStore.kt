@@ -7,11 +7,17 @@ fun main() {
     val discount = calculateDiscount(price)
     val finalPrice = price - (price * discount / 100)
 
-    println("Game: $gameTitle")
-    println("Harga: Rp$price")
-    println("Diskon: $discount%")
-    println("Harga Akhir: Rp$finalPrice")
+    printReceipt(
+        title = gameTitle,
+        finalPrice = finalPrice
+    )
 }
 
 fun calculateDiscount(price: Int) =
     if (price > 500000) 20 else 10
+
+fun printReceipt(title: String, finalPrice: Int) {
+    println("=== STEAMKW RECEIPT ===")
+    println("Game: $title")
+    println("Harga Akhir: Rp$finalPrice")
+}
