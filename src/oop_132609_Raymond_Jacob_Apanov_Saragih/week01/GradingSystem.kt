@@ -7,13 +7,12 @@ fun main(args: Array<String>) {
     println("Nama: $name")
     println("Nilai: $score")
 
-    if (score >= 80) {
-        println("Grade: A")
-    } else if (score >= 70) {
-        println("Grade: B")
-    } else if (score >= 60) {
-        println("Grade: C")
-    } else {
-        println("Grade: D")
+    val grade = when (score) {
+        in 80..100 -> "A"
+        in 70..79 -> "B"
+        in 60..69 -> "C"
+        else -> "D"
     }
+
+    println("Grade: $grade")
 }
