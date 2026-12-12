@@ -1,14 +1,10 @@
-
 package oop_132609_Raymond_Jacob_Apanov_Saragih.week14
 
 import java.io.File
+import java.io.FileOutputStream
 
 interface OrderRepository {
-    fun saveOrder(
-        itemName: String,
-        finalPrice: Double,
-        customerType: String
-    )
+    fun saveOrder(itemName: String, finalPrice: Double, customerType: String)
 }
 
 class CsvOrderRepository : OrderRepository {
@@ -19,11 +15,7 @@ class CsvOrderRepository : OrderRepository {
         finalPrice: Double,
         customerType: String
     ) {
-        file.bufferedWriter(
-            Charsets.UTF_8,
-            1024,
-            true
-        ).use {
+        FileOutputStream(file, true).bufferedWriter(Charsets.UTF_8).use {
             it.appendLine("$itemName,$finalPrice,$customerType")
         }
     }
@@ -39,6 +31,22 @@ class EmailNotifier : NotificationService {
     }
 }
 
+interface PricingStrategy {
+    fun calculate(price: Double): Double
+}
+
+class VipPricing : PricingStrategy {
+    override fun calculate(price: Double): Double {
+        return price * 0.90
+    }
+}
+
+class RegularPricing : PricingStrategy {
+    override fun calculate(price: Double): Double {
+        return price
+    }
+}
+
 class SafeOrderProcessor(
     private val repo: OrderRepository,
     private val notifier: NotificationService
@@ -46,13 +54,10 @@ class SafeOrderProcessor(
     fun processOrder(
         itemName: String,
         price: Double,
-        customerType: String
+        customerType: String,
+        pricingStrategy: PricingStrategy
     ) {
-        val finalPrice = when (customerType) {
-            "VIP" -> price * 0.90
-            "REGULAR" -> price
-            else -> price
-        }
+        val finalPrice = pricingStrategy.calculate(price)
 
         println("Processing order: $itemName")
         println("Final Price: $finalPrice")
@@ -71,6 +76,14 @@ fun main() {
     processor.processOrder(
         itemName = "Mechanical Keyboard",
         price = 750000.0,
-        customerType = "VIP"
+        customerType = "VIP",
+        pricingStrategy = VipPricing()
+    )
+
+    processor.processOrder(
+        itemName = "Gaming Mouse",
+        price = 350000.0,
+        customerType = "REGULAR",
+        pricingStrategy = RegularPricing()
     )
 }
