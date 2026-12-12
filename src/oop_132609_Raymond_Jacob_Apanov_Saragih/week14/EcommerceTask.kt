@@ -1,8 +1,48 @@
+
 package oop_132609_Raymond_Jacob_Apanov_Saragih.week14
 
 import java.io.File
 
-class BadOrderProcessor {
+interface OrderRepository {
+    fun saveOrder(
+        itemName: String,
+        finalPrice: Double,
+        customerType: String
+    )
+}
+
+class CsvOrderRepository : OrderRepository {
+    private val file = File("orders.csv")
+
+    override fun saveOrder(
+        itemName: String,
+        finalPrice: Double,
+        customerType: String
+    ) {
+        file.bufferedWriter(
+            Charsets.UTF_8,
+            1024,
+            true
+        ).use {
+            it.appendLine("$itemName,$finalPrice,$customerType")
+        }
+    }
+}
+
+interface NotificationService {
+    fun sendNotification(itemName: String)
+}
+
+class EmailNotifier : NotificationService {
+    override fun sendNotification(itemName: String) {
+        println("Email sent: Your order $itemName is confirmed!")
+    }
+}
+
+class SafeOrderProcessor(
+    private val repo: OrderRepository,
+    private val notifier: NotificationService
+) {
     fun processOrder(
         itemName: String,
         price: Double,
@@ -17,19 +57,20 @@ class BadOrderProcessor {
         println("Processing order: $itemName")
         println("Final Price: $finalPrice")
 
-        val file = File("orders.csv")
-        file.appendText("$itemName,$finalPrice,$customerType\n")
-
-        println("Email sent: Your order $itemName is confirmed!")
+        repo.saveOrder(itemName, finalPrice, customerType)
+        notifier.sendNotification(itemName)
     }
 }
 
 fun main() {
-    val processor = BadOrderProcessor()
+    val processor = SafeOrderProcessor(
+        repo = CsvOrderRepository(),
+        notifier = EmailNotifier()
+    )
 
     processor.processOrder(
-        "Mechanical Keyboard",
-        750000.0,
-        "VIP"
+        itemName = "Mechanical Keyboard",
+        price = 750000.0,
+        customerType = "VIP"
     )
 }
