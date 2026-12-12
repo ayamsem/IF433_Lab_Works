@@ -16,6 +16,11 @@ fun main(args: Array<String>) {
 
     println("Grade: $grade")
     println("Status: ${calculateStatus(score)}")
+
+    val studentId: String? = null
+    val idLength = studentId?.length ?: 0
+
+    println("Panjang ID: $idLength")
 }
 
 fun calculateStatus(score: Int) =
