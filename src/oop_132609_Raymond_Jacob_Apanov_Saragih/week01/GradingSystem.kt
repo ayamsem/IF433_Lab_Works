@@ -1,11 +1,11 @@
 package oop_132609_Raymond_Jacob_Apanov_Saragih.week01
 
 fun main(args: Array<String>) {
-    var name: String = "John Thor"
-    var score: Int = 85
+    val name = "John Thor"
+    val score = 85
 
-    println("Nama: " + name)
-    println("Nilai: " + score)
+    println("Nama: $name")
+    println("Nilai: $score")
 
     if (score >= 80) {
         println("Grade: A")
