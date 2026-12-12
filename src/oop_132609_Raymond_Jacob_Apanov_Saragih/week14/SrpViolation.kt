@@ -6,6 +6,7 @@ data class User(
     val age: Int
 )
 
+
 class UserManager {
     fun validateUser(user: User): Boolean {
         return user.email.contains("@") && user.age >= 18
